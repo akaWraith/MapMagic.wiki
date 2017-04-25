@@ -6,11 +6,6 @@ It's better not to use anything baked on a dynamic terrain: not a lightmap nor a
 Apex Path boasts dynamic pathfinding, but I have not tested it. Some users claim that they are using Apex Path alongside MapMagic with great results. (end of page 7)
 However, for pinned terrains that can have some complex POI like villages or cities a manual navmesh could be created with the standard tools.
 
-### Why do you use multithreading instead of GPU?
-I'd like to mention that not everything that run on GPU is automatically fast. I've made some experiments with the compute shaders and found out that it could be accelerated only with a flexibility loss - for instance, have to give up using multiple output connections. The reason I prefer multithreading to GPU calculations is that it fits dynamically generated infinite terrain better. GPU generating usually looks great in the editor, but in playmode, when GPU load is usually 100% it can squeeze graphics calculations and produce a some lag. While in most cases the processor cores are not so loaded (maybe except the main unity thread), which allows to use them almost unnoticeable.
-
-MapMagic uses multithreading instead, calculating all of the generators asynchronously in a several separate threads, and just applies final the result in a main thread. Calculating terrain is mostly fast (dozens milliseconds per generator per thread) except some generators like erosion, which can take up to several seconds. All the generating runs in a background and creates no lag in game. 
-
 ### How to incline objects along terrain?
 You can rotate an object around Y axis only, but you can make a custom script that rotates objects on apply:
 ````
@@ -154,6 +149,11 @@ Actually it's a subject for a whole new plugin, like this one: Terrain To Mesh (
 However, there is a way to export terrain into 3D editor without a plugin - since MM generates the standard terrains their heightmap could be exported using the "Export Raw" button in the terrain's settings tab. This heightmap could be could be applied to the plane with displace modifier.
 But terrain data could be exported as a standard Unity terrain using this script: https://www.dropbox.com/s/tnb3v1s6r5h1ss0/ExportTerrainData.cs?dl=0
 Place it anywhere inside Assets folder, assign it to terrain and check "Export" (it works like a button).
+
+### Why do you use multithreading instead of GPU?
+I'd like to mention that not everything that run on GPU is automatically fast. I've made some experiments with the compute shaders and found out that it could be accelerated only with a flexibility loss - for instance, have to give up using multiple output connections. The reason I prefer multithreading to GPU calculations is that it fits dynamically generated infinite terrain better. GPU generating usually looks great in the editor, but in playmode, when GPU load is usually 100% it can squeeze graphics calculations and produce a some lag. While in most cases the processor cores are not so loaded (maybe except the main unity thread), which allows to use them almost unnoticeable.
+
+MapMagic uses multithreading instead, calculating all of the generators asynchronously in a several separate threads, and just applies final the result in a main thread. Calculating terrain is mostly fast (dozens milliseconds per generator per thread) except some generators like erosion, which can take up to several seconds. All the generating runs in a background and creates no lag in game. 
 
 ### Is there any way to create villages using MM?
 
