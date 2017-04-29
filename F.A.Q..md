@@ -1,5 +1,9 @@
+### I cannot pin a terrain. When I click "Pin" button nothing happens.
+Try resetting Unity layout.
+
 ### I'm getting "Lod "GROUP < 0X7FFF" errors" in a playmode. Why?
 You've encountered one of the Unity limitations: there could not be more than 32K objects with LODs. It's not the matter of MapMagic in general, you have to use less loded objects or disable LODGroup components. Personally I got rid of this by disabling LODGroups for the objects that are far from the camera. I used a coroutine to process only several objects per frame to avoid hiccups.﻿
+It seems that Unity has fixed this issue in 5.6, or increased the number of possible LOD Groups.
 
 ### Is there any way to use navmesh or backed pathfinding on a dynamic terrains?
 It's better not to use anything baked on a dynamic terrain: not a lightmap nor a navmesh. A dynamic pathfinding should be used instead, using waypoint navigation, collision detection and steering behaviors. An open terrain is not a maze, so in most cases it will be enough.
