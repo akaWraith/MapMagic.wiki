@@ -11,7 +11,7 @@ Apex Path boasts dynamic pathfinding, but I have not tested it. Some users claim
 However, for pinned terrains that can have some complex POI like villages or cities a manual navmesh could be created with the standard tools.
 
 ### How to incline objects along terrain?
-You can rotate an object around Y axis only, but you can make a custom script that rotates objects on apply:
+Since v1.8 the easiest way to incline objects is to check "Incline" toggle in Object Output layer. But in case you are going to make something special (like incline all objects 90 degrees aside to fix 3DS Max export coordinates) here is the standard incline code:
 ````
     using UnityEngine;
      
