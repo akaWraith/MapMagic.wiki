@@ -12,7 +12,9 @@ Blend Mode has the following values:
 * Normalized Random;
 * Scale.
 
-The scene used for all of the images contains two biomes: "mountains" and "planes". Both biomes have absolutely the same scatter generator with the same seed ()however it's not mandatory), but different objects to output: pine tree for mountain and yellow birch for the plane.
+The scene used for all of the images contains two biomes: "mountains" and "planes". Both biomes have absolutely the same scatter generator with the same seed (however it's not mandatory), but different objects to output: pine tree for mountain and yellow birch for the plane.
+
+![Scene](http://www.denispahunov.ru/MapMagic/doc/ObjectsBiomeBlendMode/Scene.jpg)
 
 ### Sharp
 
