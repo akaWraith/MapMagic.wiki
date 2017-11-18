@@ -1,1 +1,1 @@
-Under Construction
+Moved to https://gitlab.com/denispahunov/mapmagic/wikis/home
